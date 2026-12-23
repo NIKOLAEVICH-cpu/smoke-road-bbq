@@ -25,3 +25,7 @@
 @media(max-width:720px){.fresh-showcase{padding:26px 13px 15px;grid-template-columns:minmax(0,1fr);grid-template-areas:"copy" "stage" "controls";gap:12px}.fresh-copy h2{font-size:clamp(30px,7.6vw,46px)}.fresh-copy h2 span{display:inline}.fresh-copy p{margin-top:8px;font-size:14px;max-width:none}.fresh-stage{aspect-ratio:4/3;max-height:none;border-radius:9px}.fresh-controls{justify-content:center;gap:6px}.fresh-controls button{width:42px;height:42px}.fresh-dots button{width:25px;height:42px}.fresh-controls .fresh-toggle{min-width:66px}.fresh-slide figcaption{font-size:13px;padding:20px 12px 11px}}
 
 .fresh-controls[hidden]{display:none!important}
+
+/* Fill the gallery column without a large unused margin on wide screens. */
+@media(min-width:721px){.fresh-showcase{max-width:1220px;grid-template-columns:minmax(225px,.85fr) minmax(0,1.3fr)}.fresh-stage{width:100%;height:clamp(260px,30vw,370px);aspect-ratio:auto;max-height:none}}
+@media(max-width:720px){.fresh-stage{width:100%;height:auto}}
