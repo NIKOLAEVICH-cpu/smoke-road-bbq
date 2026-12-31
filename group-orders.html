@@ -27,7 +27,7 @@
 <div class="cards meats">
 <article class="card"><video autoplay muted loop playsinline controls preload="metadata" poster="./assets/real-media/whole-brisket-loop-poster.webp" aria-label="Our whole smoked brisket and fresh-cut slices"><source src="./assets/real-media/whole-brisket-loop-web.mp4" type="video/mp4"></video><div class="card-content"><div class="unit">By cooked weight · whole or sliced</div><h3>Smoked Brisket</h3><p>Texas-style smoked brisket, sliced or whole. Start with 3 lb of sliced brisket, or reserve a whole brisket. We’ll confirm the final cooked weight and quote.</p><div class="quantity-group"><div class="quantity"><label for="brisket">Pounds (lb)</label><input id="brisket" data-item="Sliced brisket (cooked lb)" type="number" min="0" max="100" step="0.5" value="0" inputmode="decimal"></div><div class="quantity"><label for="whole">Whole briskets</label><input id="whole" data-item="Whole smoked briskets" type="number" min="0" max="10" step="1" value="0" inputmode="numeric"></div></div></div></article>
 <article class="card"><video autoplay muted loop playsinline controls preload="metadata" poster="./assets/real-media/pork-ribs-loop-poster.webp" aria-label="Our St. Louis ribs being glazed and loaded into the smoker"><source src="./assets/real-media/pork-ribs-loop-web.mp4" type="video/mp4"></video><div class="card-content"><div class="unit">12 bones per rack</div><h3>St. Louis Pork Ribs</h3><p>Slow-smoked racks finished with BBQ glaze. Order meat alone or add sides below.</p><div class="quantity"><label for="ribs">Full racks</label><input id="ribs" data-item="Full racks of St. Louis pork ribs" type="number" min="0" max="50" step="1" value="0" inputmode="numeric"></div></div></article>
-<article class="card"><img src="./assets/menu/smoked-dino-ribs.webp" alt="Smoked beef Dino ribs"><div class="card-content"><div class="unit">Special order · by cooked weight</div><h3>Smoked Dino Ribs</h3><p>Large, bone-in smoked beef ribs. Reserve individual ribs or request a full rack in the notes. Availability and final cooked weight are confirmed with your quote.</p><div class="quantity"><label for="dino">Number of beef ribs</label><input id="dino" data-item="Smoked Dino ribs (number of bones; quote by cooked weight)" type="number" min="0" max="50" step="1" value="0" inputmode="numeric"></div></div></article>
+<article class="card"><img src="./assets/menu/smoked-dino-ribs.webp" alt="Smoked beef Dino ribs"><div class="card-content"><div class="unit">Pre-order at least 8 days ahead</div><h3>Smoked Dino Ribs</h3><p>Large, bone-in smoked beef ribs. Reserve individual ribs or request a full rack in the notes. <strong>Minimum 8 days’ advance notice</strong> to allow for sourcing. Final price is based on cooked weight.</p><div class="quantity"><label for="dino">Number of beef ribs</label><input id="dino" data-item="Smoked Dino ribs (number of bones; quote by cooked weight)" type="number" min="0" max="50" step="1" value="0" inputmode="numeric"></div></div></article>
 </div>
 <h2 class="packs-heading">Group meal packs</h2>
 <div class="cards packs">
@@ -41,7 +41,7 @@
 <div class="field" style="margin-top:16px"><label for="notes">Order details, extra sides, burger/wrap mix or dietary requests <span class="optional">(optional)</span></label><textarea id="notes" rows="3" maxlength="1200" placeholder="Tell us what works best for your group…"></textarea></div>
 </section>
 <section class="panel" aria-labelledby="request-title">
-<h2 id="request-title">Request a quote</h2><p class="intro">Please request at least 48 hours ahead. Larger orders may need more notice. All orders are subject to availability; no payment is taken on this page.</p>
+<h2 id="request-title">Request a quote</h2><p class="intro">Please request at least 48 hours ahead. Smoked Dino Ribs require at least 8 days’ advance notice. Larger orders may need more notice. All orders are subject to availability; no payment is taken on this page.</p>
 <div class="grid-two">
 <div class="field"><label for="name">Your name *</label><input required id="name" autocomplete="name" maxlength="100"></div>
 <div class="field"><label for="organization">Company or group <span class="optional">(optional)</span></label><input id="organization" autocomplete="organization" maxlength="100"></div>
@@ -78,6 +78,12 @@ function build() {
   if (!items.length) {q('error').textContent='Please choose at least one item before requesting a quote.';return null}
   if (Number(q('brisket').value)>0 && Number(q('brisket').value)<3) {q('error').textContent='For bulk sliced brisket, please select at least 3 lb, or visit our regular menu for smaller orders.';q('brisket').focus();return null}
   if (Number(q('boxes').value)>0 && Number(q('boxes').value)<10) {q('error').textContent='Please select at least 10 lunch boxes.';q('boxes').focus();return null}
+  if (Number(q('dino').value)>0) {
+    const today = new Date(q('date').min+'T00:00:00Z');
+    today.setUTCDate(today.getUTCDate()+8);
+    const earliest=today.toISOString().slice(0,10);
+    if(val('date')<earliest){q('error').textContent='Smoked Dino Ribs require at least 8 days’ advance notice. The earliest pickup date is '+earliest+'.';q('date').focus();return null}
+  }
   const sides = Array.from(form.querySelectorAll('input[name=sides]:checked')).map(x=>x.value);
   const lines=['Hello Smoke & Road BBQ,','I would like a pickup-only group order quote.','','Name: '+val('name'),'Company/group: '+(val('organization')||'—'),'Email: '+val('email'),'Phone: '+(val('phone')||'—'),'Requested pickup: '+val('date')+' at '+val('time')+' Pacific time','Guest count: '+val('guests'),'Occasion: '+(val('occasion')||'—'),'','Requested order:',...items.map(i=>'• '+i),'','Preferred sides: '+(sides.join(', ')||'Please advise'),'Notes: '+(val('notes')||'—'),'','Please confirm availability, total price and pickup time. Thank you!'];
   const body=lines.join('\n');
